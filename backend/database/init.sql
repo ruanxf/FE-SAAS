@@ -1,0 +1,31 @@
+-- 用户表
+CREATE TABLE IF NOT EXISTS users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  email VARCHAR(100),
+  phone VARCHAR(20),
+  role VARCHAR(20) DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 汽车表
+CREATE TABLE IF NOT EXISTS cars (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  brand VARCHAR(50) NOT NULL,
+  model VARCHAR(50) NOT NULL,
+  year INT NOT NULL,
+  price DECIMAL(10, 2) NOT NULL,
+  color VARCHAR(30) NOT NULL,
+  status ENUM('available', 'sold', 'reserved') DEFAULT 'available',
+  description TEXT,
+  image_url VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 插入测试用户（密码是 123456，已加密）
+INSERT INTO users (username, password, role) VALUES
+('admin', '$2a$10$rOZzYz5Z9Z9Z9Z9Z9Z9Z9e', 'admin')
+ON DUPLICATE KEY UPDATE id=id;

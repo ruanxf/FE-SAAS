@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "@types/koa-bodyparser": "^4.3.13"
+  },
+  "scripts": {
+    "dev": "npx nodemon",
+    "build": "tsc",
+    "start": "node dist/app.js"
+  }
+}

@@ -4,6 +4,8 @@ import cors from '@koa/cors';
 import Router from '@koa/router';
 import { testConnection } from './config/database';
 import { errorHandler } from './middlewares/errorHandler';
+import authRoutes from './routes/auth';
+import carRoutes from './routes/cars';
 
 const app = new Koa();
 const router = new Router();
@@ -37,6 +39,12 @@ router.get('/health', async (ctx) => {
 // 注册路由
 app.use(router.routes());
 app.use(router.allowedMethods());
+
+// 注册业务路由
+app.use(authRoutes.routes());
+app.use(authRoutes.allowedMethods());
+app.use(carRoutes.routes());
+app.use(carRoutes.allowedMethods());
 
 // 启动服务
 const start = async () => {
